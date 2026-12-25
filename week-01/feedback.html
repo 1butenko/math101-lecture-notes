@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Concept of a function, domain, range, and graph. Linear and quadratic functions.</title>
+<meta name="claude:search" content="Lecture notes for Week 1 of an introductory mathematics course (functions, domain and range, linear and quadratic functions) with a review layer. Reviewers rate each section with stars, say whether quizzes, interactive graphs and worked steps help, and leave comments on any paragraph. Works like a document review or feedback form laid over the notes.">
+<link rel="stylesheet" href="feedback.css">
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-65a1cf2463170c2b363a50f670f94675.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-d2ae830cd516412c30d703b90b4ce1f2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script>
+// Quarto preferences use document-local memory when the sandbox denies storage.
+// This never exposes parent or origin storage, including on a direct HTML open.
+(() => {
+  try {
+    window.localStorage.getItem("__quarto_storage_probe__");
+  } catch (error) {
+    if (error.name !== "SecurityError") throw error;
+    const values = new Map();
+    const storage = Object.freeze({
+      get length() { return values.size; },
+      key(index) { return [...values.keys()][index] ?? null; },
+      getItem(key) { return values.get(String(key)) ?? null; },
+      setItem(key, value) { values.set(String(key), String(value)); },
+      removeItem(key) { values.delete(String(key)); },
+      clear() { values.clear(); }
+    });
+    Object.defineProperty(window, "localStorage", { value: storage });
+  }
+})();
+</script>
+<script>
+// Quizzes (`::: {.quiz}` with `::: {.question}` divs): one question at a time, like shadcn's
+// Questionnaire. A question's list is its choices; the one holding `[...]{.correct}` is right,
+// and its `.explanation` shows after the reader checks. Without JavaScript the quiz reads as
+// plain questions with their answers.
+(() => {
+  const TEXT = {
+    en: {
+      progress: (i, n) => `Question ${i} of ${n}`,
+      check: "Check",
+      next: "Next",
+      previous: "Previous",
+      finish: "See your score",
+      again: "Try again",
+      right: "Correct.",
+      wrong: "Not quite.",
+      score: (r, n) => `You got ${r} of ${n} right.`,
+    },
+    uk: {
+      progress: (i, n) => `Питання ${i} з ${n}`,
+      check: "Перевірити",
+      next: "Далі",
+      previous: "Назад",
+      finish: "Показати результат",
+      again: "Спробувати ще раз",
+      right: "Правильно.",
+      wrong: "Не зовсім.",
+      score: (r, n) => `Правильних відповідей: ${r} з ${n}.`,
+    },
+  };
+  const text = TEXT[(document.documentElement.lang || "en").slice(0, 2)] || TEXT.en;
+  let quizzes = 0;
+
+  const make = (tag, className, content) => {
+    const el = document.createElement(tag);
+    el.className = className;
+    if (content !== undefined) el.textContent = content;
+    return el;
+  };
+  const button = (label, variant) => {
+    const el = make("button", `quiz-button quiz-button-${variant}`, label);
+    el.type = "button";
+    return el;
+  };
+
+  // A question or a choice never ends with a period, whatever it ends with: text or math
+  // (`\(x\).` or `\(x.\)`, before MathJax typesets it). Whitespace after the content is skipped.
+  function stripFinalPeriod(el) {
+    let node = el.lastChild;
+    while (node) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        if (!node.textContent.trim()) {
+          node = node.previousSibling;
+          continue;
+        }
+        const trimmed = node.textContent.replace(/\s*\.\s*$/, "");
+        if (trimmed !== node.textContent) node.textContent = trimmed;
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      if (node.matches("span.math")) {
+        // Only raw TeX, before MathJax: never rewrite typeset math (its text is glyphs).
+        if (!node.querySelector("mjx-container")) {
+          const trimmed = node.textContent.replace(/\.\s*(\\\))$/, "$1");
+          if (trimmed !== node.textContent) node.textContent = trimmed;
+        }
+        return;
+      }
+      if (node.matches("p, span, strong, em")) {
+        stripFinalPeriod(node);
+        return;
+      }
+      return;
+    }
+  }
+
+  function question(el, name) {
+    const list = el.querySelector(":scope > ul, :scope > ol");
+    if (!list) return null;
+    const choices = make("div", "quiz-choices");
+    choices.setAttribute("role", "radiogroup");
+    const options = [...list.children].map((li) => {
+      const label = make("label", "quiz-choice");
+      const input = make("input", "quiz-choice-input");
+      input.type = "radio";
+      input.name = name;
+      const indicator = make("span", "quiz-choice-indicator");
+      indicator.setAttribute("aria-hidden", "true");
+      const body = make("span", "quiz-choice-label");
+      // One inline run, so text and math stay on one line.
+      const textRun = make("span", "quiz-choice-text");
+      const correct = li.querySelector(".correct") !== null;
+      // Moved, not copied, so math keeps its typesetting.
+      while (li.firstChild) textRun.append(li.firstChild);
+      stripFinalPeriod(textRun);
+      body.append(textRun);
+      label.append(input, indicator, body);
+      choices.append(label);
+      return { label, input, correct };
+    });
+    list.replaceWith(choices);
+    const title = el.querySelector(":scope > p:first-child");
+    if (title) stripFinalPeriod(title);
+    const feedback = make("p", "quiz-feedback");
+    feedback.setAttribute("aria-live", "polite");
+    feedback.hidden = true;
+    choices.after(feedback);
+    const explanation = el.querySelector(":scope > .explanation");
+    if (explanation) {
+      explanation.hidden = true;
+      feedback.after(explanation);
+    }
+    return { el, choices, options, feedback, explanation, checked: false, right: false };
+  }
+
+  function setup(root) {
+    const id = `quiz-${++quizzes}`;
+    const items = [...root.querySelectorAll(":scope > .question")]
+      .map((el, i) => question(el, `${id}-${i}`))
+      .filter(Boolean);
+    if (!items.length) return;
+
+    const progress = make("p", "quiz-progress");
+    progress.setAttribute("aria-live", "polite");
+    const result = make("p", "quiz-result");
+    const actions = make("div", "quiz-actions");
+    const previous = button(text.previous, "outline");
+    const main = button(text.check, "default");
+    actions.append(previous, main);
+    root.prepend(progress);
+    root.append(result, actions);
+    root.classList.add("quiz-ready");
+
+    // One question: no counter, no Previous, no score page.
+    const single = items.length === 1;
+    let current = 0;
+    let finished = false;
+    const chosen = (item) => item.options.find((o) => o.input.checked);
+
+    function show() {
+      items.forEach((item, i) => (item.el.hidden = finished || i !== current));
+      result.hidden = !finished;
+      const item = items[current];
+      if (finished) {
+        const right = items.filter((i) => i.right).length;
+        progress.hidden = true;
+        result.textContent = text.score(right, items.length);
+        previous.hidden = true;
+        main.textContent = text.again;
+        main.disabled = false;
+        return;
+      }
+      progress.hidden = single;
+      progress.textContent = text.progress(current + 1, items.length);
+      previous.hidden = single;
+      previous.disabled = current === 0;
+      main.textContent = !item.checked
+        ? text.check
+        : single
+          ? text.again
+          : current === items.length - 1
+          ? text.finish
+          : text.next;
+      main.disabled = !item.checked && !chosen(item);
+    }
+
+    function check(item) {
+      const pick = chosen(item);
+      if (!pick) return;
+      item.checked = true;
+      item.right = pick.correct;
+      item.choices.dataset.checked = "";
+      for (const option of item.options) {
+        option.input.disabled = true;
+        if (option.correct) option.label.dataset.result = "correct";
+        else if (option === pick) option.label.dataset.result = "incorrect";
+      }
+      item.feedback.textContent = pick.correct ? text.right : text.wrong;
+      item.feedback.dataset.result = pick.correct ? "correct" : "incorrect";
+      item.feedback.hidden = false;
+      if (item.explanation) item.explanation.hidden = false;
+    }
+
+    function reset() {
+      for (const item of items) {
+        item.checked = item.right = false;
+        delete item.choices.dataset.checked;
+        item.feedback.hidden = true;
+        if (item.explanation) item.explanation.hidden = true;
+        for (const option of item.options) {
+          option.input.checked = option.input.disabled = false;
+          delete option.label.dataset.result;
+        }
+      }
+      current = 0;
+      finished = false;
+    }
+
+    root.addEventListener("change", show);
+    previous.addEventListener("click", () => {
+      current = Math.max(0, current - 1);
+      show();
+    });
+    main.addEventListener("click", () => {
+      const item = items[current];
+      if (finished || (single && item.checked)) reset();
+      else if (!item.checked) check(item);
+      else if (current === items.length - 1) finished = true;
+      else current += 1;
+      show();
+    });
+    show();
+  }
+
+  const start = () => document.querySelectorAll(".quiz").forEach(setup);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script>
+// "Try it" tasks (`::: {.try-it answer="2; 5"}` with one `::: {.solution}`): the student types an
+// answer (numbers or LaTeX such as \frac{1}{2}), sees it typeset, and checks it by value; the
+// solution stays hidden until Check or "Show solution". The grammar matches answers.py.
+(() => {
+  const TEXT = {
+    en: {
+      label: "Your answer",
+      placeholder: "e.g. 1/2 or \\frac{1}{2}",
+      placeholderList: "e.g. 2; 5",
+      check: "Check",
+      show: "Show solution",
+      hide: "Hide solution",
+      right: "Correct.",
+      wrong: "Not quite. Compare with the solution below.",
+      unreadable: "Couldn't read that. Use numbers or expressions like 1/2, \\frac{1}{2}, 2\\sqrt{3}.",
+      count: (n) => `Give ${n} values, separated by ; or ,`,
+      solution: "Solution",
+    },
+    uk: {
+      label: "Ваша відповідь",
+      placeholder: "напр. 1/2 або \\frac{1}{2}",
+      placeholderList: "напр. 2; 5",
+      check: "Перевірити",
+      show: "Показати розв'язок",
+      hide: "Сховати розв'язок",
+      right: "Правильно.",
+      wrong: "Не зовсім. Порівняйте з розв'язком нижче.",
+      unreadable: "Не вдалося прочитати. Пишіть числа або вирази: 1/2, \\frac{1}{2}, 2\\sqrt{3}.",
+      count: (n) => `Введіть ${n} значення через ; або ,`,
+      solution: "Розв'язок",
+    },
+  };
+  const text = TEXT[(document.documentElement.lang || "en").slice(0, 2)] || TEXT.en;
+  const make = (tag, className, content) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (content !== undefined) el.textContent = content;
+    return el;
+  };
+
+  const REWRITES = [
+    [/\\left|\\right|\\,|\;|\\!|\s+/g, ""],
+    [/\\cdot|\\times|·|×/g, "*"],
+    [/\\div|÷|:/g, "/"],
+    [/\\pi|pi|π/g, "π"],
+    [/\\sqrt|sqrt|√/g, "√"],
+    [/\\frac|\\dfrac|\\tfrac/g, "F"],
+    [/−|–/g, "-"],
+  ];
+
+  function parseValue(raw) {
+    let s = raw;
+    for (const [pattern, replacement] of REWRITES) s = s.replace(pattern, replacement);
+    s = s.replace(/^[A-Za-zα-ωΑ-Ω_]\w*=/, "").replace(/(\d),(?=\d)/g, "$1.");
+    if (!s) throw new Error("empty");
+    let pos = 0;
+    const peek = () => s[pos] || "";
+    const take = (c) => (peek() === c ? (pos++, true) : false);
+    const expr = () => {
+      let v = term();
+      for (;;) {
+        if (take("+")) v += term();
+        else if (take("-")) v -= term();
+        else return v;
+      }
+    };
+    const term = () => {
+      let v = unary();
+      for (;;) {
+        if (take("*")) v *= unary();
+        else if (take("/")) v /= unary();
+        else if (peek() && "0123456789.π√F({".includes(peek())) v *= power();
+        else return v;
+      }
+    };
+    const unary = () => (take("-") ? -unary() : take("+") ? unary() : power());
+    const power = () => {
+      const base = atom();
+      return take("^") ? Math.pow(base, unary()) : base;
+    };
+    const group = () => {
+      if (take("{")) {
+        const v = expr();
+        if (!take("}")) throw new Error("}");
+        return v;
+      }
+      return atom();
+    };
+    const atom = () => {
+      const c = peek();
+      if (c === "(") {
+        pos++;
+        const v = expr();
+        if (!take(")")) throw new Error(")");
+        return v;
+      }
+      if (c === "{") return group();
+      if (c === "π") return pos++, Math.PI;
+      if (c === "√") return pos++, Math.sqrt(group());
+      if (c === "F") {
+        pos++;
+        const top = group();
+        return top / group();
+      }
+      const m = /^(\d+(\.\d*)?|\.\d+)/.exec(s.slice(pos));
+      if (!m) throw new Error("number");
+      pos += m[0].length;
+      return parseFloat(m[0]);
+    };
+    const v = expr();
+    if (pos !== s.length || !Number.isFinite(v)) throw new Error("rest");
+    return v;
+  }
+
+  // A typed plain decimal counts as right when it rounds the true value: 0.33 for 1/3.
+  function tolerance(raw) {
+    const m = /^\s*-?\d*[.,](\d+)\s*$/.exec(raw);
+    return m ? 0.5 * Math.pow(10, -m[1].length) + 1e-9 : 1e-6;
+  }
+
+  function matches(expected, typed) {
+    const left = [...expected];
+    for (const { value, raw } of typed) {
+      const i = left.findIndex(
+        (e) => Math.abs(e - value) <= Math.max(tolerance(raw), 1e-6 * Math.abs(e)),
+      );
+      if (i < 0) return false;
+      left.splice(i, 1);
+    }
+    return left.length === 0;
+  }
+
+  let count = 0;
+  function setup(root) {
+    const answer = root.getAttribute("data-answer") ?? root.getAttribute("answer");
+    const solution = root.querySelector(":scope > .solution");
+    if (answer === null || !solution) return;
+    let expected;
+    try {
+      expected = answer.split(";").filter((p) => p.trim()).map(parseValue);
+    } catch {
+      return;
+    }
+    const id = `try-it-${++count}`;
+    const form = make("div", "try-it-form");
+    const label = make("label", "try-it-label", text.label);
+    label.htmlFor = `${id}-input`;
+    const row = make("div", "try-it-row");
+    const input = make("input", "try-it-input");
+    input.id = `${id}-input`;
+    input.type = "text";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.placeholder = expected.length > 1 ? text.placeholderList : text.placeholder;
+    const check = make("button", "quiz-button quiz-button-default", text.check);
+    check.type = "button";
+    check.disabled = true;
+    const show = make("button", "quiz-button quiz-button-outline", text.show);
+    show.type = "button";
+    show.setAttribute("aria-controls", `${id}-solution`);
+    show.setAttribute("aria-expanded", "false");
+    row.append(input, check, show);
+    const preview = make("div", "try-it-preview");
+    preview.setAttribute("aria-hidden", "true");
+    const feedback = make("p", "quiz-feedback");
+    feedback.setAttribute("aria-live", "polite");
+    feedback.hidden = true;
+    form.append(label, row, preview, feedback);
+    solution.before(form);
+    solution.id = `${id}-solution`;
+    solution.hidden = true;
+    if (!solution.querySelector(":scope > .try-it-solution-title")) {
+      solution.prepend(make("p", "try-it-solution-title", text.solution));
+    }
+    root.classList.add("try-it-ready");
+
+    const reveal = (open) => {
+      solution.hidden = !open;
+      show.textContent = open ? text.hide : text.show;
+      show.setAttribute("aria-expanded", String(open));
+    };
+
+    let typeset = 0;
+    input.addEventListener("input", () => {
+      check.disabled = !input.value.trim();
+      feedback.hidden = true;
+      const value = input.value.trim();
+      const mine = ++typeset;
+      if (!value) {
+        preview.textContent = "";
+        return;
+      }
+      setTimeout(() => {
+        if (mine !== typeset) return;
+        // Only math: no TeX command that links, styles or loads anything.
+        const safe = value.replace(/\\(?:href|url|class|cssId|style|html\w*|unicode|require|input|include)\b/g, "");
+        preview.textContent = `\\(${safe}\\)`;
+        // Raw TeX never shows: the preview appears once MathJax has typeset it.
+        preview.classList.remove("try-it-preview-ready");
+        const mj = window.MathJax;
+        // Typeset now when MathJax is loaded; otherwise once it has started.
+        const ready =
+          mj && typeof mj.typeset === "function"
+            ? Promise.resolve()
+            : (mj && mj.startup && mj.startup.promise) || Promise.resolve();
+        const done = () => {
+          if (mine === typeset && preview.querySelector("mjx-container")) {
+            preview.classList.add("try-it-preview-ready");
+          }
+        };
+        ready
+          .then(() => {
+            if (mine !== typeset || !window.MathJax) return;
+            if (MathJax.typesetClear) MathJax.typesetClear([preview]);
+            // Synchronous like Quarto's own typesetMath; the promise form only when MathJax
+            // still has to load something (it throws a retry then).
+            try {
+              MathJax.typeset([preview]);
+              done();
+            } catch {
+              if (MathJax.typesetPromise) return MathJax.typesetPromise([preview]).then(done);
+            }
+          })
+          .catch(() => {});
+      }, 250);
+    });
+
+    const run = () => {
+      const raw = input.value.trim();
+      if (!raw) return;
+      const sep = expected.length > 1 ? (raw.includes(";") ? ";" : ",") : ";";
+      const parts = raw.split(sep).filter((p) => p.trim());
+      let typed;
+      try {
+        typed = parts.map((p) => ({ raw: p, value: parseValue(p) }));
+      } catch {
+        feedback.textContent = text.unreadable;
+        feedback.dataset.result = "incorrect";
+        feedback.hidden = false;
+        return;
+      }
+      if (typed.length !== expected.length) {
+        feedback.textContent = text.count(expected.length);
+        feedback.dataset.result = "incorrect";
+        feedback.hidden = false;
+        return;
+      }
+      const right = matches(expected, typed);
+      feedback.textContent = right ? text.right : text.wrong;
+      feedback.dataset.result = right ? "correct" : "incorrect";
+      feedback.hidden = false;
+      reveal(true);
+    };
+    check.addEventListener("click", run);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        run();
+      }
+    });
+    show.addEventListener("click", () => reveal(solution.hidden));
+  }
+
+  const start = () => document.querySelectorAll(".try-it").forEach(setup);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script>
+// The student navbar, sticky under the page header: a section outline to jump between sections,
+// a progress indicator and a Reading mode switch. Reading mode shows one section at a time
+// (the opening before the first section counts as one); only the outline, the Previous / Next
+// buttons and links to another section change it, never an interaction inside the section.
+// Without JavaScript there is no navbar and the whole page shows.
+(() => {
+  const TEXT = {
+    en: {
+      nav: "Lecture navigation",
+      outline: "Sections",
+      reading: "Reading mode",
+      intro: "Introduction",
+      previous: "Previous",
+      next: "Next",
+      progress: (i, n) => `${i} / ${n}`,
+      read: (p) => `${p}% read`,
+    },
+    uk: {
+      nav: "Навігація лекцією",
+      outline: "Розділи",
+      reading: "Режим читання",
+      intro: "Вступ",
+      previous: "Назад",
+      next: "Далі",
+      progress: (i, n) => `${i} / ${n}`,
+      read: (p) => `Прочитано ${p}%`,
+    },
+  };
+  const text = TEXT[(document.documentElement.lang || "en").slice(0, 2)] || TEXT.en;
+  const KEY = "kse-notes-reading-mode";
+  const make = (tag, className, content) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (content !== undefined) el.textContent = content;
+    return el;
+  };
+
+  function start() {
+    const main = document.getElementById("quarto-document-content");
+    const header = main && main.querySelector(":scope > .kse-header");
+    if (!main || !header) return;
+    const sections = [...main.querySelectorAll(":scope > section.level2")];
+    if (!sections.length) return;
+
+    // Units: the opening (hook, goals) when there is one, then each ## section.
+    const skip = (el) =>
+      el === header ||
+      el.id === "title-block-header" ||
+      el.matches("script, style, .kse-navbar, .kse-section-nav, .column-margin:empty");
+    const intro = [];
+    for (const el of main.children) {
+      if (el === sections[0]) break;
+      if (!skip(el)) intro.push(el);
+    }
+    const units = [];
+    if (intro.length) units.push({ title: text.intro, nodes: intro, number: "" });
+    for (const section of sections) {
+      const heading = section.querySelector(":scope > h2");
+      const number = heading?.querySelector(".header-section-number")?.textContent ?? "";
+      const title = heading
+        ? [...heading.childNodes]
+            .filter((n) => !(n.nodeType === 1 && n.classList.contains("header-section-number")))
+            .map((n) => n.textContent)
+            .join("")
+            .trim()
+        : "";
+      units.push({ title, nodes: [section], number });
+    }
+    const appendix = document.getElementById("quarto-appendix");
+
+    // The bar
+    const nav = make("nav", "kse-navbar");
+    nav.setAttribute("aria-label", text.nav);
+    const inner = make("div", "kse-navbar-inner");
+    const outlineWrap = make("div", "kse-outline");
+    const outline = make("button", "kse-outline-trigger");
+    outline.type = "button";
+    outline.setAttribute("aria-haspopup", "true");
+    outline.setAttribute("aria-expanded", "false");
+    const outlineLabel = make("span", "kse-outline-label");
+    const chevron = make("span", "kse-outline-chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    outline.append(outlineLabel, chevron);
+    const menu = make("div", "kse-outline-menu");
+    menu.hidden = true;
+    menu.setAttribute("aria-label", text.outline);
+    const items = units.map((unit, i) => {
+      const item = make("button", "kse-outline-item");
+      item.type = "button";
+      const num = make("span", "kse-outline-number", unit.number);
+      item.append(num, document.createTextNode(unit.title));
+      item.addEventListener("click", () => {
+        closeMenu();
+        go(i, true);
+      });
+      menu.append(item);
+      return item;
+    });
+    outlineWrap.append(outline, menu);
+
+    const progressText = make("span", "kse-progress-text");
+    progressText.setAttribute("aria-live", "polite");
+
+    const switchLabel = make("label", "kse-switch");
+    const switchButton = make("button", "kse-switch-control");
+    switchButton.type = "button";
+    switchButton.setAttribute("role", "switch");
+    switchButton.id = "kse-reading-mode";
+    switchButton.append(make("span", "kse-switch-thumb"));
+    switchLabel.htmlFor = switchButton.id;
+    switchLabel.append(make("span", "kse-switch-text", text.reading));
+    const switchWrap = make("div", "kse-switch-wrap");
+    switchWrap.append(switchButton, switchLabel);
+
+    const bar = make("div", "kse-progress-bar");
+    const fill = make("div", "kse-progress-fill");
+    bar.append(fill);
+    bar.setAttribute("aria-hidden", "true");
+    inner.append(outlineWrap, progressText, switchWrap);
+    nav.append(inner, bar);
+    // Under the title: the logo and the title read first, then the bar that stays on top.
+    (document.getElementById("title-block-header") || header).after(nav);
+
+    // Previous / Next at the end of the section, in reading mode
+    const sectionNav = make("div", "kse-section-nav");
+    const prevButton = make("button", "quiz-button quiz-button-outline kse-section-prev");
+    const nextButton = make("button", "quiz-button quiz-button-default kse-section-next");
+    prevButton.type = nextButton.type = "button";
+    sectionNav.append(prevButton, nextButton);
+    sections[sections.length - 1].after(sectionNav);
+    prevButton.addEventListener("click", () => go(current - 1, true));
+    nextButton.addEventListener("click", () => go(current + 1, true));
+
+    let reading = false;
+    let current = 0;
+    try {
+      reading = localStorage.getItem(KEY) === "on";
+    } catch {}
+
+    const unitOf = (el) => units.findIndex((u) => u.nodes.some((n) => n === el || n.contains(el)));
+
+    function render() {
+      document.body.classList.toggle("kse-reading", reading);
+      units.forEach((unit, i) =>
+        unit.nodes.forEach((n) => n.toggleAttribute("data-kse-hidden", reading && i !== current)),
+      );
+      if (appendix) appendix.toggleAttribute("data-kse-hidden", reading && current !== units.length - 1);
+      sectionNav.hidden = !reading;
+      prevButton.hidden = current === 0;
+      nextButton.hidden = current === units.length - 1;
+      prevButton.textContent = `← ${text.previous}`;
+      nextButton.textContent =
+        current < units.length - 1 ? `${text.next}: ${units[current + 1].title} →` : "";
+      switchButton.setAttribute("aria-checked", String(reading));
+      items.forEach((item, i) => item.setAttribute("aria-current", i === current ? "true" : "false"));
+      outlineLabel.textContent = [units[current].number, units[current].title].filter(Boolean).join(" ");
+      progress();
+    }
+
+    function progress() {
+      if (reading) {
+        const percent = ((current + 1) / units.length) * 100;
+        fill.style.width = `${percent}%`;
+        progressText.textContent = text.progress(current + 1, units.length);
+      } else {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 100;
+        fill.style.width = `${percent}%`;
+        progressText.textContent = text.read(Math.round(percent));
+      }
+    }
+
+    function go(index, scroll) {
+      if (index < 0 || index >= units.length) return;
+      current = index;
+      render();
+      if (scroll) {
+        const target = reading ? main : units[index].nodes[0];
+        const top = target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
+        window.scrollTo({ top: reading ? 0 : top, behavior: "instant" });
+      }
+    }
+
+    function setReading(on) {
+      // Keep the section being read: the one at the top of the window.
+      if (on) current = visibleUnit();
+      reading = on;
+      try {
+        localStorage.setItem(KEY, on ? "on" : "off");
+      } catch {}
+      render();
+      const target = units[current].nodes[0];
+      const top = target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 8;
+      window.scrollTo({ top: on ? 0 : top, behavior: "instant" });
+    }
+
+    function visibleUnit() {
+      const line = nav.getBoundingClientRect().bottom + 24;
+      let found = 0;
+      units.forEach((unit, i) => {
+        if (unit.nodes[0].getBoundingClientRect().top <= line) found = i;
+      });
+      return found;
+    }
+
+    function closeMenu() {
+      menu.hidden = true;
+      outline.setAttribute("aria-expanded", "false");
+    }
+    outline.addEventListener("click", () => {
+      menu.hidden = !menu.hidden;
+      outline.setAttribute("aria-expanded", String(!menu.hidden));
+      if (!menu.hidden) items[current].focus();
+    });
+    menu.addEventListener("keydown", (event) => {
+      const i = items.indexOf(document.activeElement);
+      if (event.key === "ArrowDown") items[Math.min(items.length - 1, i + 1)].focus();
+      else if (event.key === "ArrowUp") items[Math.max(0, i - 1)].focus();
+      else if (event.key === "Escape") {
+        closeMenu();
+        outline.focus();
+      } else return;
+      event.preventDefault();
+    });
+    document.addEventListener("click", (event) => {
+      if (!outlineWrap.contains(event.target)) closeMenu();
+    });
+    switchButton.addEventListener("click", () => setReading(!reading));
+
+    // A link to a place in another section (the left table of contents, a cross-reference)
+    // opens that section first, so the browser can scroll to it.
+    const follow = (hash) => {
+      if (!reading || !hash || hash.length < 2) return;
+      let target;
+      try {
+        target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      } catch {
+        return;
+      }
+      const index = target ? unitOf(target) : -1;
+      if (index >= 0 && index !== current) go(index, false);
+    };
+    document.addEventListener(
+      "click",
+      (event) => {
+        const link = event.target.closest && event.target.closest('a[href^="#"]');
+        if (link) follow(link.getAttribute("href"));
+      },
+      true,
+    );
+    window.addEventListener("hashchange", () => follow(location.hash));
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (reading) return;
+        const unit = visibleUnit();
+        if (unit !== current) {
+          current = unit;
+          items.forEach((item, i) => item.setAttribute("aria-current", i === current ? "true" : "false"));
+          outlineLabel.textContent = [units[current].number, units[current].title].filter(Boolean).join(" ");
+        }
+        progress();
+      },
+      { passive: true },
+    );
+
+    if (reading && location.hash) {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && unitOf(target) >= 0) current = unitOf(target);
+    }
+    render();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
+</script>
+<script type="module" src="index_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="index_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="lecture-notes.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-function-domain-range" id="toc-sec-function-domain-range" class="nav-link active" data-scroll-target="#sec-function-domain-range"><span class="header-section-number">1</span> Function, domain, range, graph</a>
+  <ul class="collapse">
+  <li><a href="#sec-domain-restrictions" id="toc-sec-domain-restrictions" class="nav-link" data-scroll-target="#sec-domain-restrictions"><span class="header-section-number">1.1</span> How restrictions enter the domain</a></li>
+  </ul></li>
+  <li><a href="#sec-linear" id="toc-sec-linear" class="nav-link" data-scroll-target="#sec-linear"><span class="header-section-number">2</span> Linear functions: constant change</a></li>
+  <li><a href="#sec-quadratic" id="toc-sec-quadratic" class="nav-link" data-scroll-target="#sec-quadratic"><span class="header-section-number">3</span> Quadratic functions: turning points</a></li>
+  <li><a href="#sec-modelling" id="toc-sec-modelling" class="nav-link" data-scroll-target="#sec-modelling"><span class="header-section-number">4</span> Modelling: the domain comes from the story</a></li>
+  <li><a href="#sec-putting-together" id="toc-sec-putting-together" class="nav-link" data-scroll-target="#sec-putting-together"><span class="header-section-number">5</span> Putting it together</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  <li><a href="#test-yourself" id="toc-test-yourself" class="nav-link" data-scroll-target="#test-yourself">Test yourself</a></li>
+  <li><a href="#key-terms" id="toc-key-terms" class="nav-link" data-scroll-target="#key-terms">Key terms</a></li>
+  <li><a href="#bibliography" id="toc-bibliography" class="nav-link" data-scroll-target="#bibliography">Sources</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+<header class="kse-header">
+<div class="kse-header-inner">
+<svg class="kse-logo" role="img" aria-label="Kyiv School of Economics" width="229" height="78" viewbox="41 41 229 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M120.812 75.7037C120.812 81.5739 125.594 86.3578 131.462 86.3578H176.456V105.386H134.722V99.0798H120.809V118.108H179.824C182.649 118.108 185.259 117.021 187.323 114.953C189.28 112.996 190.366 110.277 190.366 107.451V84.4001C190.366 78.5299 185.584 73.746 179.824 73.746H134.719V54.7181H176.453V61.024H190.366V41.9961H131.459C125.591 41.9961 120.809 46.78 120.809 52.6502V75.701L120.812 75.7037Z" fill="#05006B"></path>
+<path d="M41.981 118.108H55.8913V86.3578H71.651L96.3213 118.108H111.538V105.386H103.388L83.7173 80.0519L103.388 54.7181H111.538V41.9961H96.3213L71.651 73.746H55.8913V41.9961H41.981V118.105V118.108Z" fill="#05006B"></path>
+<path d="M199.645 65.2647C199.645 72.1137 203.013 77.2257 206.602 80.0519C203.016 82.7705 199.645 87.99 199.645 94.8391V118.108H269.202V99.0798H255.289V105.386H213.555V94.2959C213.555 89.9477 217.034 86.3578 221.38 86.3578H241.379V73.746H221.38C217.034 73.746 213.555 70.2663 213.555 65.9181V54.7181H255.289V61.024H269.202V41.9961H199.645V65.2647Z" fill="#05006B"></path>
+</svg>
+<span class="kse-badge">Notes</span>
+<span class="kse-header-lecturer">Lecturer: <strong>Ihor Butenko</strong></span>
+</div>
+</header>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Concept of a function, domain, range, and graph. Linear and quadratic functions.</h1>
+<p class="subtitle lead">Week 1</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hook">
+<p>Two curves walk into a coordinate plane. They look almost equally respectable: smooth, symmetric, easy to plot. But only one is allowed to be called <span class="math inline">\(y = f(x)\)</span>. Click the graph you think behaves like a function.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="41" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 40;"><span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>viewof pick <span class="op">=</span> {</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> t <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="op">-</span><span class="dv">2</span><span class="op">,</span> <span class="fl">2.001</span><span class="op">,</span> <span class="fl">0.05</span>)<span class="op">;</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> graphs <span class="op">=</span> [</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">key</span><span class="op">:</span> <span class="st">"A"</span><span class="op">,</span> <span class="dt">points</span><span class="op">:</span> t<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> ({x<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> x <span class="op">*</span> x}))<span class="op">,</span> <span class="dt">alt</span><span class="op">:</span> <span class="st">"Graph A: the parabola y = x²"</span>}<span class="op">,</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">key</span><span class="op">:</span> <span class="st">"B"</span><span class="op">,</span> <span class="dt">points</span><span class="op">:</span> t<span class="op">.</span><span class="fu">map</span>(y <span class="kw">=&gt;</span> ({<span class="dt">x</span><span class="op">:</span> y <span class="op">*</span> y<span class="op">,</span> y}))<span class="op">,</span> <span class="dt">alt</span><span class="op">:</span> <span class="st">"Graph B: the sideways parabola x = y²"</span>}</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">;</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> card <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="graph-choice" role="radiogroup" aria-label="Which graph is y = f(x)?"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  card<span class="op">.</span><span class="at">value</span> <span class="op">=</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> buttons <span class="op">=</span> graphs<span class="op">.</span><span class="fu">map</span>(g <span class="kw">=&gt;</span> {</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> plot <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>      <span class="dt">width</span><span class="op">:</span> <span class="dv">340</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">220</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">36</span><span class="op">,</span> <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">36</span><span class="op">,</span> <span class="dt">ariaLabel</span><span class="op">:</span> g<span class="op">.</span><span class="at">alt</span><span class="op">,</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>      <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">4</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"input x →"</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">30</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="dv">4</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"y"</span>}<span class="op">,</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>      <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>        Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.3</span>})<span class="op">,</span> Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.3</span>})<span class="op">,</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>        Plot<span class="op">.</span><span class="fu">line</span>(g<span class="op">.</span><span class="at">points</span><span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"steelblue"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span>})</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>      ]</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    })<span class="op">;</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> button <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;button type="button" class="graph-choice-option" role="radio" aria-checked="false" aria-label=</span><span class="sc">${</span>g<span class="op">.</span><span class="at">alt</span><span class="sc">}</span><span class="vs">&gt;</span><span class="sc">${</span>plot<span class="sc">}</span><span class="vs">&lt;span class="graph-choice-caption"&gt;</span><span class="sc">${</span>g<span class="op">.</span><span class="at">key</span><span class="sc">}</span><span class="vs">&lt;/span&gt;&lt;/button&gt;`</span><span class="op">;</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    button<span class="op">.</span><span class="at">onclick</span> <span class="op">=</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>      card<span class="op">.</span><span class="at">value</span> <span class="op">=</span> g<span class="op">.</span><span class="at">key</span><span class="op">;</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span> (<span class="kw">const</span> b <span class="kw">of</span> buttons) b<span class="op">.</span><span class="fu">setAttribute</span>(<span class="st">"aria-checked"</span><span class="op">,</span> <span class="bu">String</span>(b <span class="op">===</span> button))<span class="op">;</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>      card<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">Event</span>(<span class="st">"input"</span><span class="op">,</span> {<span class="dt">bubbles</span><span class="op">:</span> <span class="kw">true</span>}))<span class="op">;</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> button<span class="op">;</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>  card<span class="op">.</span><span class="fu">append</span>(<span class="op">...</span>buttons)<span class="op">;</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> card<span class="op">;</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="73" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 72;"><span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>pick <span class="op">===</span> <span class="kw">null</span></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>  <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;p class="ojs-caption"&gt;Click graph A or graph B.&lt;/p&gt;`</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;p class="ojs-caption"&gt;</span><span class="sc">${</span>pick <span class="op">===</span> <span class="st">"A"</span> <span class="op">?</span> <span class="st">"Right."</span> <span class="op">:</span> <span class="st">"Not quite."</span><span class="sc">}</span><span class="vs"> At x = 1, graph A gives one output, y = 1. Graph B gives two outputs, y = 1 and y = −1.&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>That tiny difference matters in every table, formula, model, and graph in this week’s practice: one allowed input cannot split into two outputs. This lecture asks: when is a rule a function, and how do its domain, range, and graph show what the rule can and cannot do?</p>
+</div>
+<div class="learning-goals callout callout-style-default callout-note callout-titled" title="What you will learn">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>What you will learn
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this note you should be able to:</p>
+<ul>
+<li><strong>Recognise a function</strong><br>
+Decide whether a rule, table, formula, or graph gives exactly one output for each allowed input.</li>
+<li><strong>Find domain and range</strong><br>
+State the allowed inputs and possible outputs, including restrictions from denominators, roots, and logarithms.</li>
+<li><strong>Read and build linear functions</strong><br>
+Use slope and intercept to move between two points, an equation, a table, and a graph.</li>
+<li><strong>Analyse quadratic functions</strong><br>
+Find a parabola’s vertex, zeros, intervals of increase/decrease, maximum or minimum, and range.</li>
+<li><strong>Model with functions</strong><br>
+Keep the real-world domain in mind when comparing revenue, cost, profit, time, or score models.</li>
+</ul>
+</div>
+</div>
+<section id="sec-function-domain-range" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-function-domain-range"><span class="header-section-number">1</span> Function, domain, range, graph</h2>
+<p>The preparation work for this week asks you to recognise functions, evaluate them, match inputs to outputs, and find domains and ranges<span class="citation" data-cites="r1"><sup><a href="#ref-r1" role="doc-biblioref">1</a></sup></span>. The central rule is simple: a <strong>function</strong> assigns each allowed input exactly one output. The <strong>domain</strong> is the set of allowed inputs; the <strong>range</strong> is the set of outputs that actually occur; the <strong>graph</strong> is the set of points <span class="math inline">\((x, f(x))\)</span> in the coordinate plane.</p>
+<div id="def-function" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Function, domain, range, graph)</strong></span> A <strong>function</strong> <span class="math inline">\(f\)</span> from a domain <span class="math inline">\(D\)</span> assigns to every <span class="math inline">\(x \in D\)</span> exactly one value <span class="math inline">\(f(x)\)</span>. Its <strong>range</strong> is the set of all values <span class="math inline">\(f(x)\)</span> produced by inputs from <span class="math inline">\(D\)</span>. Its <strong>graph</strong> is the set of points <span class="math inline">\((x, f(x))\)</span>.</p>
+</div>
+<p>Read that definition from left to right:</p>
+<div id="tbl-four-views" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,30,25,25]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-four-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Four views of the same function idea
+</figcaption>
+<div aria-describedby="tbl-four-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 30%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Piece</th>
+<th>Student question</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Domain <span class="math inline">\(D\)</span></td>
+<td>Which <span class="math inline">\(x\)</span> values may I plug in?</td>
+<td>Stated interval, context restriction, or algebraic restriction</td>
+</tr>
+<tr class="even">
+<td>Rule <span class="math inline">\(f\)</span></td>
+<td>What happens to each input?</td>
+<td>Formula, table, verbal rule, or graph</td>
+</tr>
+<tr class="odd">
+<td>Output <span class="math inline">\(f(x)\)</span></td>
+<td>What value comes out?</td>
+<td>One value, not two, for the same allowed input</td>
+</tr>
+<tr class="even">
+<td>Range</td>
+<td>Which <span class="math inline">\(y\)</span> values can appear?</td>
+<td>Lowest/highest value, interval, or listed outputs</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Common mistake">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Common mistake
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Do not confuse the <strong>domain</strong> with the <strong>range</strong>. The domain lives on the input axis; the range lives on the output axis.</p>
+</div>
+</div>
+<section id="sec-domain-restrictions" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="sec-domain-restrictions"><span class="header-section-number">1.1</span> How restrictions enter the domain</h3>
+<p>In algebraic practice, the domain often means the largest subset of real numbers where the formula makes sense. The practice set emphasises expressions with fractions, roots, and logarithms, where this is exactly the skill being tested<span class="citation" data-cites="r2"><sup><a href="#ref-r2" role="doc-biblioref">2</a></sup></span>.</p>
+<div id="tbl-domain-restrictions" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,30,45]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-domain-restrictions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Common domain restrictions
+</figcaption>
+<div aria-describedby="tbl-domain-restrictions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 30%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Formula feature</th>
+<th>Domain restriction over real numbers</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\dfrac{1}{g(x)}\)</span></td>
+<td><span class="math inline">\(g(x) \ne 0\)</span></td>
+<td>Division by zero is not allowed</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\sqrt{g(x)}\)</span></td>
+<td><span class="math inline">\(g(x) \ge 0\)</span></td>
+<td>Even roots need a nonnegative radicand</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\log(g(x))\)</span></td>
+<td><span class="math inline">\(g(x) &gt; 0\)</span></td>
+<td>Logarithms need a positive argument</td>
+</tr>
+<tr class="even">
+<td>Real context</td>
+<td>Values must make sense in the story</td>
+<td>Negative time or negative quantity may be impossible</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="exm-domain" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (Domain and range of a simple rule (our example))</strong></span> Find the domain and range of <span class="math inline">\(f(x)=\sqrt{x+1}\)</span>.</p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Ask what the square root allows.</strong> The expression under an even root must be nonnegative.</p>
+<p><span class="math display">\[x+1 \ge 0\]</span></p></li>
+<li><p><strong>Solve for allowed inputs.</strong> Subtract <span class="math inline">\(1\)</span> from both sides.</p>
+<p><span class="math display">\[x \ge -1\]</span></p></li>
+<li><p><strong>Translate to the domain.</strong> Every input from <span class="math inline">\(-1\)</span> onward is allowed.</p>
+<p><span class="math display">\[D=[-1,\infty)\]</span></p></li>
+<li><p><strong>Find possible outputs.</strong> A square root is never negative, and every nonnegative output can occur.</p>
+<p><span class="math display">\[\operatorname{Range}=[0,\infty)\]</span></p></li>
+<li><p><strong>Check.</strong> At the endpoint, <span class="math inline">\(f(-1)=0\)</span>; as <span class="math inline">\(x\)</span> grows, <span class="math inline">\(\sqrt{x+1}\)</span> grows without an upper bound.</p>
+<p><span class="math display">\[f(-1)=0\]</span></p></li>
+</ol>
+</div>
+</div>
+<div class="try-it" data-answer="3">
+<p>For <span class="math inline">\(g(x)=\sqrt{x-3}\)</span>, what is the smallest input in the domain?</p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Use the square-root condition.</strong> The expression under the square root must be nonnegative.</p>
+<p><span class="math display">\[x-3 \ge 0\]</span></p></li>
+<li><p><strong>Solve the inequality.</strong> Add <span class="math inline">\(3\)</span> to both sides.</p>
+<p><span class="math display">\[x \ge 3\]</span></p></li>
+<li><p><strong>Read the smallest allowed input.</strong> The domain starts at the endpoint.</p>
+<p><span class="math display">\[3\]</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="quiz">
+<div class="question">
+<p>Which relation fails to be a function?</p>
+<ul>
+<li>Each student ID maps to one exam score</li>
+<li><span class="correct">The input <span class="math inline">\(x=2\)</span> maps to both <span class="math inline">\(5\)</span> and <span class="math inline">\(7\)</span></span></li>
+<li>Each month maps to one total revenue number</li>
+</ul>
+<div class="explanation">
+<p>A function cannot assign two outputs to the same allowed input. Different inputs may share one output, but one input cannot split into two outputs.</p>
+</div>
+</div>
+<div class="question">
+<p>For a graph of <span class="math inline">\(y=f(x)\)</span>, what does the range describe?</p>
+<ul>
+<li>The horizontal values used as inputs</li>
+<li><span class="correct">The vertical values reached by the graph</span></li>
+<li>The formula used to draw the graph</li>
+</ul>
+<div class="explanation">
+<p>The range is the set of outputs, so on a coordinate graph it is read from the vertical axis. The horizontal values form the domain.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-linear" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-linear"><span class="header-section-number">2</span> Linear functions: constant change</h2>
+<p>A <strong>linear function</strong> changes by the same amount whenever the input increases by <span class="math inline">\(1\)</span>. The preparation work lists slope, intercepts, slope-intercept form, graphing lines, and modelling with linear functions<span class="citation" data-cites="r3"><sup><a href="#ref-r3" role="doc-biblioref">3</a></sup></span>. The <strong>slope-intercept form</strong> is</p>
+<p><span class="math display">\[
+f(x)=mx+b,
+\]</span></p>
+<p>where <span class="math inline">\(m\)</span> is the <strong>slope</strong> and <span class="math inline">\(b=f(0)\)</span> is the <strong><span class="math inline">\(y\)</span>-intercept</strong>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="214" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 213;"><span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> xs <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="op">-</span><span class="dv">5</span><span class="op">,</span> <span class="fl">5.01</span><span class="op">,</span> <span class="fl">0.05</span>)<span class="op">;</span></span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> views <span class="op">=</span> {</span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a>    <span class="dt">slope</span><span class="op">:</span> {<span class="dt">values</span><span class="op">:</span> [<span class="op">-</span><span class="fl">1.5</span><span class="op">,</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="fl">1.5</span>]<span class="op">,</span> <span class="dt">f</span><span class="op">:</span> (v<span class="op">,</span> x) <span class="kw">=&gt;</span> v <span class="op">*</span> x <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">name</span><span class="op">:</span> v <span class="kw">=&gt;</span> <span class="vs">`m = </span><span class="sc">${</span>v<span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a>    <span class="dt">intercept</span><span class="op">:</span> {<span class="dt">values</span><span class="op">:</span> [<span class="op">-</span><span class="dv">2</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> <span class="dt">f</span><span class="op">:</span> (v<span class="op">,</span> x) <span class="kw">=&gt;</span> <span class="fl">0.8</span> <span class="op">*</span> x <span class="op">+</span> v<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> v <span class="kw">=&gt;</span> <span class="vs">`b = </span><span class="sc">${</span>v<span class="sc">}</span><span class="vs">`</span>}<span class="op">,</span></span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a>    <span class="dt">quadratic</span><span class="op">:</span> {<span class="dt">values</span><span class="op">:</span> [<span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span>]<span class="op">,</span> <span class="dt">f</span><span class="op">:</span> (v<span class="op">,</span> x) <span class="kw">=&gt;</span> v <span class="op">*</span> x <span class="op">*</span> x <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">name</span><span class="op">:</span> v <span class="kw">=&gt;</span> <span class="vs">`a = </span><span class="sc">${</span>v<span class="sc">}</span><span class="vs">`</span>}</span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> view <span class="op">=</span> views[familyMode]<span class="op">;</span></span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> curves <span class="op">=</span> view<span class="op">.</span><span class="at">values</span><span class="op">.</span><span class="fu">flatMap</span>(v <span class="kw">=&gt;</span> xs<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> ({x<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> view<span class="op">.</span><span class="fu">f</span>(v<span class="op">,</span> x)<span class="op">,</span> <span class="dt">curve</span><span class="op">:</span> view<span class="op">.</span><span class="fu">name</span>(v)})))<span class="op">;</span></span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a>    <span class="dt">height</span><span class="op">:</span> <span class="dv">410</span><span class="op">,</span></span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">48</span><span class="op">,</span></span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">42</span><span class="op">,</span></span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">"Graph of lines and parabolas as parameters change"</span><span class="op">,</span></span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaDescription</span><span class="op">:</span> familyCaption<span class="op">,</span></span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="dv">5</span><span class="op">,</span> <span class="dv">5</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"input x →"</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">32</span>}<span class="op">,</span></span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dv">8</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"output y"</span>}<span class="op">,</span></span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a>    <span class="dt">color</span><span class="op">:</span> {<span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.35</span>})<span class="op">,</span></span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.35</span>})<span class="op">,</span></span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(curves<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"curve"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"curve"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">clip</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-families" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-families-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Changing one parameter changes the shape or position of a function graph
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="243" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 242;"><span id="cb4-243"><a href="#cb4-243" aria-hidden="true" tabindex="-1"></a>viewof familyMode <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(</span>
+<span id="cb4-244"><a href="#cb4-244" aria-hidden="true" tabindex="-1"></a>  <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"Line: slope m"</span><span class="op">,</span> <span class="st">"slope"</span>]<span class="op">,</span> [<span class="st">"Line: intercept b"</span><span class="op">,</span> <span class="st">"intercept"</span>]<span class="op">,</span> [<span class="st">"Quadratic: coefficient a"</span><span class="op">,</span> <span class="st">"quadratic"</span>]])<span class="op">,</span></span>
+<span id="cb4-245"><a href="#cb4-245" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">value</span><span class="op">:</span> <span class="st">"slope"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Show"</span>}</span>
+<span id="cb4-246"><a href="#cb4-246" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="252" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 251;"><span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a>familyCaption <span class="op">=</span> ({</span>
+<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a>  <span class="dt">slope</span><span class="op">:</span> <span class="st">"Slope m: bigger positive m rises faster; negative m falls as x increases."</span><span class="op">,</span></span>
+<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a>  <span class="dt">intercept</span><span class="op">:</span> <span class="st">"Intercept b: changing b shifts a line up or down without changing its slope."</span><span class="op">,</span></span>
+<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a>  <span class="dt">quadratic</span><span class="op">:</span> <span class="st">"Coefficient a: larger |a| makes the parabola narrower; negative a opens downward."</span></span>
+<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a>})[familyMode]</span>
+<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a><span class="fu">html</span><span class="vs">`&lt;p class="ojs-caption"&gt;</span><span class="sc">${</span>familyCaption<span class="sc">}</span><span class="vs">&lt;/p&gt;`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Use the toggles in <a href="#fig-families" class="quarto-xref">Figure&nbsp;1</a> to separate two ideas that are easy to mix up. Changing <span class="math inline">\(m\)</span> rotates the line because it changes the rate of change. Changing <span class="math inline">\(b\)</span> moves the line vertically because it changes the output when <span class="math inline">\(x=0\)</span>.</p>
+<p>If a line passes through two points <span class="math inline">\((x_1,y_1)\)</span> and <span class="math inline">\((x_2,y_2)\)</span>, its slope is</p>
+<p><span class="math display">\[
+m=\frac{y_2-y_1}{x_2-x_1}, \qquad x_1\ne x_2.
+\]</span></p>
+<p>The practice asks you to reconstruct a linear function from two given values and then show it with an equation, graph, table, and words<span class="citation" data-cites="r4 r4"><sup><a href="#ref-r4" role="doc-biblioref">4</a>,<a href="#ref-r4" role="doc-biblioref">4</a></sup></span>.</p>
+<div id="exm-linear-two-points" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (A line from two values)</strong></span> A linear function satisfies <span class="math inline">\(f(-2)=4\)</span> and <span class="math inline">\(f(16)=-5\)</span>. Find its equation.</p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Treat function values as points.</strong> The statements give two points on the graph.</p>
+<p><span class="math display">\[(-2,4), \qquad (16,-5)\]</span></p></li>
+<li><p><strong>Compute the slope.</strong> Divide change in output by change in input.</p>
+<p><span class="math display">\[m=\frac{-5-4}{16-(-2)}=\frac{-9}{18}=-\frac12\]</span></p></li>
+<li><p><strong>Use one point to find the intercept.</strong> Substitute <span class="math inline">\(x=-2\)</span> and <span class="math inline">\(f(x)=4\)</span> into <span class="math inline">\(f(x)=mx+b\)</span>.</p>
+<p><span class="math display">\[4=\left(-\frac12\right)(-2)+b=1+b\]</span></p></li>
+<li><p><strong>Solve for <span class="math inline">\(b\)</span>.</strong> Subtract <span class="math inline">\(1\)</span> from both sides.</p>
+<p><span class="math display">\[b=3\]</span></p></li>
+<li><p><strong>Write and check the function.</strong> Substitute <span class="math inline">\(x=16\)</span> to verify the second value.</p>
+<p><span class="math display">\[f(x)=-\frac12x+3, \qquad f(16)=-8+3=-5\]</span></p></li>
+</ol>
+</div>
+</div>
+<p>The same function can be represented in several ways, which is exactly what the practice asks you to move between<span class="citation" data-cites="r4"><sup><a href="#ref-r4" role="doc-biblioref">4</a></sup></span>.</p>
+<div id="tbl-linear-representations" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,80]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-linear-representations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Four representations of the same linear function
+</figcaption>
+<div aria-describedby="tbl-linear-representations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>View</th>
+<th>Representation of <span class="math inline">\(f(x)=-\frac12x+3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Words</td>
+<td>Start at <span class="math inline">\(3\)</span> when <span class="math inline">\(x=0\)</span>; each extra unit of <span class="math inline">\(x\)</span> lowers the output by <span class="math inline">\(\frac12\)</span></td>
+</tr>
+<tr class="even">
+<td>Equation</td>
+<td><span class="math inline">\(f(x)=-\frac12x+3\)</span></td>
+</tr>
+<tr class="odd">
+<td>Table</td>
+<td><span class="math inline">\((-2,4)\)</span>, <span class="math inline">\((0,3)\)</span>, <span class="math inline">\((2,2)\)</span>, <span class="math inline">\((4,1)\)</span>, <span class="math inline">\((6,0)\)</span></td>
+</tr>
+<tr class="even">
+<td>Graph cue</td>
+<td>Plot the intercept <span class="math inline">\((0,3)\)</span>, then use slope <span class="math inline">\(-\frac12\)</span> to go right <span class="math inline">\(2\)</span> and down <span class="math inline">\(1\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="try-it" data-answer="7; -4">
+<p>A linear function satisfies <span class="math inline">\(f(3)=17\)</span> and <span class="math inline">\(f(8)=52\)</span>. Find the slope and the intercept.</p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Use the two points.</strong> The given values mean the graph passes through <span class="math inline">\((3,17)\)</span> and <span class="math inline">\((8,52)\)</span>.</p>
+<p><span class="math display">\[(3,17), \qquad (8,52)\]</span></p></li>
+<li><p><strong>Compute the slope.</strong> Divide the output change by the input change.</p>
+<p><span class="math display">\[m=\frac{52-17}{8-3}=\frac{35}{5}=7\]</span></p></li>
+<li><p><strong>Find the intercept.</strong> Substitute <span class="math inline">\((3,17)\)</span> into <span class="math inline">\(f(x)=mx+b\)</span>.</p>
+<p><span class="math display">\[17=7\cdot 3+b\]</span></p></li>
+<li><p><strong>Solve.</strong> Move <span class="math inline">\(21\)</span> to the other side.</p>
+<p><span class="math display">\[b=-4\]</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="quiz">
+<div class="question">
+<p>What does the slope of a line measure?</p>
+<ul>
+<li>The output when <span class="math inline">\(x=0\)</span></li>
+<li><span class="correct">The change in output for one unit of input change</span></li>
+<li>The largest value of the function</li>
+</ul>
+<div class="explanation">
+<p>Slope is a rate of change. The output when <span class="math inline">\(x=0\)</span> is the intercept, and a nonconstant line over all real inputs has no largest value.</p>
+</div>
+</div>
+<div class="question">
+<p>Which line has <span class="math inline">\(y\)</span>-intercept <span class="math inline">\(3\)</span>?</p>
+<ul>
+<li><span class="math inline">\(f(x)=3x-2\)</span></li>
+<li><span class="math inline">\(f(x)=-2x-3\)</span></li>
+<li><span class="correct"><span class="math inline">\(f(x)=-\frac12x+3\)</span></span></li>
+</ul>
+<div class="explanation">
+<p>In slope-intercept form <span class="math inline">\(f(x)=mx+b\)</span>, the intercept is <span class="math inline">\(b\)</span>. Only the third option has <span class="math inline">\(b=3\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-quadratic" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-quadratic"><span class="header-section-number">3</span> Quadratic functions: turning points</h2>
+<p>A <strong>quadratic function</strong> has the form</p>
+<p><span class="math display">\[
+f(x)=ax^2+bx+c, \qquad a\ne 0.
+\]</span></p>
+<p>Its graph is a <strong>parabola</strong>. The preparation work asks you to graph quadratics and identify their features<span class="citation" data-cites="r3"><sup><a href="#ref-r3" role="doc-biblioref">3</a></sup></span>. The practice then asks for intervals of increase/decrease, intercepts with axes, maximum or minimum values, and schematic graphs for quadratic functions<span class="citation" data-cites="r4"><sup><a href="#ref-r4" role="doc-biblioref">4</a></sup></span>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="364" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 363;"><span id="cb6-364"><a href="#cb6-364" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-365"><a href="#cb6-365" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> a <span class="op">=</span> qParams<span class="op">.</span><span class="at">a</span><span class="op">,</span> b <span class="op">=</span> qParams<span class="op">.</span><span class="at">b</span><span class="op">,</span> c <span class="op">=</span> qParams<span class="op">.</span><span class="at">c</span><span class="op">;</span></span>
+<span id="cb6-366"><a href="#cb6-366" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> xs <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="fl">6.01</span><span class="op">,</span> <span class="fl">0.04</span>)<span class="op">;</span></span>
+<span id="cb6-367"><a href="#cb6-367" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> points <span class="op">=</span> xs<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> ({x<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> a <span class="op">*</span> x <span class="op">*</span> x <span class="op">+</span> b <span class="op">*</span> x <span class="op">+</span> c}))<span class="op">;</span></span>
+<span id="cb6-368"><a href="#cb6-368" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> xv <span class="op">=</span> <span class="op">-</span>b <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> a)<span class="op">;</span></span>
+<span id="cb6-369"><a href="#cb6-369" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> yv <span class="op">=</span> a <span class="op">*</span> xv <span class="op">*</span> xv <span class="op">+</span> b <span class="op">*</span> xv <span class="op">+</span> c<span class="op">;</span></span>
+<span id="cb6-370"><a href="#cb6-370" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> vertex <span class="op">=</span> [{<span class="dt">x</span><span class="op">:</span> xv<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> yv}]<span class="op">;</span></span>
+<span id="cb6-371"><a href="#cb6-371" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb6-372"><a href="#cb6-372" aria-hidden="true" tabindex="-1"></a>    <span class="dt">height</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span></span>
+<span id="cb6-373"><a href="#cb6-373" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">54</span><span class="op">,</span></span>
+<span id="cb6-374"><a href="#cb6-374" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">42</span><span class="op">,</span></span>
+<span id="cb6-375"><a href="#cb6-375" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">"Graph of a quadratic function with its vertex"</span><span class="op">,</span></span>
+<span id="cb6-376"><a href="#cb6-376" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaDescription</span><span class="op">:</span> <span class="vs">`a = </span><span class="sc">${</span>a<span class="sc">}</span><span class="vs">, b = </span><span class="sc">${</span>b<span class="sc">}</span><span class="vs">, c = </span><span class="sc">${</span>c<span class="sc">}</span><span class="vs">`</span><span class="op">,</span></span>
+<span id="cb6-377"><a href="#cb6-377" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"input x →"</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">32</span>}<span class="op">,</span></span>
+<span id="cb6-378"><a href="#cb6-378" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="dv">12</span><span class="op">,</span> <span class="dv">16</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"output y"</span>}<span class="op">,</span></span>
+<span id="cb6-379"><a href="#cb6-379" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb6-380"><a href="#cb6-380" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.35</span>})<span class="op">,</span></span>
+<span id="cb6-381"><a href="#cb6-381" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.35</span>})<span class="op">,</span></span>
+<span id="cb6-382"><a href="#cb6-382" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(points<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"steelblue"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">clip</span><span class="op">:</span> <span class="kw">true</span>})<span class="op">,</span></span>
+<span id="cb6-383"><a href="#cb6-383" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(vertex<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"orange"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})</span>
+<span id="cb6-384"><a href="#cb6-384" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb6-385"><a href="#cb6-385" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb6-386"><a href="#cb6-386" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-quadratic-parameters" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quadratic-parameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quadratic-parameters-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The parabola y = ax² + bx + c and its vertex for chosen coefficients
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="391" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 390;"><span id="cb7-391"><a href="#cb7-391" aria-hidden="true" tabindex="-1"></a>viewof qParams <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">form</span>({</span>
+<span id="cb7-392"><a href="#cb7-392" aria-hidden="true" tabindex="-1"></a>  <span class="dt">a</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="op">-</span><span class="dv">3</span><span class="op">,</span> <span class="op">-</span><span class="dv">2</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> <span class="op">-</span><span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">,</span> <span class="dv">3</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"a, coefficient of x²"</span>})<span class="op">,</span></span>
+<span id="cb7-393"><a href="#cb7-393" aria-hidden="true" tabindex="-1"></a>  <span class="dt">b</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="op">-</span><span class="dv">2</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"b, coefficient of x"</span>})<span class="op">,</span></span>
+<span id="cb7-394"><a href="#cb7-394" aria-hidden="true" tabindex="-1"></a>  <span class="dt">c</span><span class="op">:</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="op">-</span><span class="dv">8</span><span class="op">,</span> <span class="dv">8</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="op">-</span><span class="dv">6</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.5</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"c, intercept"</span>})</span>
+<span id="cb7-395"><a href="#cb7-395" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<p>Change the controls in <a href="#fig-quadratic-parameters" class="quarto-xref">Figure&nbsp;2</a>. The sign of <span class="math inline">\(a\)</span> tells whether the parabola opens upward or downward. The vertex is the point where the graph turns; it gives the minimum when <span class="math inline">\(a&gt;0\)</span> and the maximum when <span class="math inline">\(a&lt;0\)</span>.</p>
+<p>For <span class="math inline">\(f(x)=ax^2+bx+c\)</span>, the vertex’s input is</p>
+<p><span class="math display">\[
+x_v=-\frac{b}{2a}.
+\]</span></p>
+<p>Then <span class="math inline">\(y_v=f(x_v)\)</span>. To find zeros, solve <span class="math inline">\(f(x)=0\)</span>.</p>
+<div id="exm-quadratic-features" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (Features of a parabola)</strong></span> Analyse <span class="math inline">\(f(x)=x^2-2x-6\)</span>, one of the quadratic shapes used in the practice.</p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Identify the coefficients.</strong> Match the formula to <span class="math inline">\(ax^2+bx+c\)</span>.</p>
+<p><span class="math display">\[a=1, \qquad b=-2, \qquad c=-6\]</span></p></li>
+<li><p><strong>Find the vertex input.</strong> Use <span class="math inline">\(x_v=-b/(2a)\)</span>.</p>
+<p><span class="math display">\[x_v=-\frac{-2}{2\cdot 1}=1\]</span></p></li>
+<li><p><strong>Find the vertex output.</strong> Substitute the vertex input into the function.</p>
+<p><span class="math display">\[f(1)=1^2-2\cdot 1-6=-7\]</span></p></li>
+<li><p><strong>Solve for zeros.</strong> Set <span class="math inline">\(f(x)=0\)</span> and complete the square.</p>
+<p><span class="math display">\[x^2-2x-6=0 \quad\Longleftrightarrow\quad (x-1)^2=7\]</span></p></li>
+<li><p><strong>Read the features.</strong> The parabola opens upward, so it decreases before the vertex and increases after it; the vertical-axis intercept is <span class="math inline">\(f(0)\)</span>.</p>
+<p><span class="math display">\[\begin{aligned}
+&amp;\text{zeros: } x=1\pm\sqrt7, \qquad \text{vertical intercept: } (0,-6),\\
+&amp;\text{decreasing on }(-\infty,1), \qquad \text{increasing on }(1,\infty),\\
+&amp;\text{minimum value: }-7, \qquad \text{range: }[-7,\infty)
+\end{aligned}\]</span></p></li>
+</ol>
+</div>
+</div>
+<div class="try-it" data-answer="-1">
+<p>For <span class="math inline">\(h(x)=x^2+2x-4\)</span>, what is the <span class="math inline">\(x\)</span>-coordinate of the vertex?</p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Identify <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>.</strong> Compare with <span class="math inline">\(ax^2+bx+c\)</span>.</p>
+<p><span class="math display">\[a=1, \qquad b=2\]</span></p></li>
+<li><p><strong>Use the vertex formula.</strong> Substitute <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> into <span class="math inline">\(x_v=-b/(2a)\)</span>.</p>
+<p><span class="math display">\[x_v=-\frac{2}{2\cdot 1}\]</span></p></li>
+<li><p><strong>Simplify.</strong> The vertex lies one unit left of the vertical axis.</p>
+<p><span class="math display">\[x_v=-1\]</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="quiz">
+<div class="question">
+<p>If <span class="math inline">\(a&gt;0\)</span> in <span class="math inline">\(f(x)=ax^2+bx+c\)</span>, which statement is true?</p>
+<ul>
+<li><span class="correct">The parabola opens upward and has a minimum</span></li>
+<li>The parabola opens downward and has a maximum</li>
+<li>The graph is a straight line</li>
+</ul>
+<div class="explanation">
+<p>A positive leading coefficient makes the arms of the parabola rise. Therefore the vertex is the lowest point.</p>
+</div>
+</div>
+<div class="question">
+<p>What are the zeros of a function?</p>
+<ul>
+<li>The values of <span class="math inline">\(f(0)\)</span></li>
+<li>The points where the graph crosses the vertical axis</li>
+<li><span class="correct">The input values where <span class="math inline">\(f(x)=0\)</span></span></li>
+</ul>
+<div class="explanation">
+<p>Zeros are inputs that make the output zero, so they are horizontal-axis intersections. The value <span class="math inline">\(f(0)\)</span> is the vertical intercept.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-modelling" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-modelling"><span class="header-section-number">4</span> Modelling: the domain comes from the story</h2>
+<p>In applications, a formula is not the whole function. You also need the meaningful domain. The practice includes models for average income over months, test difficulty by variant number, time spent on tasks, distance over a trip, scores from study hours, and business revenue, cost, and profit<span class="citation" data-cites="r4 r4 r4"><sup><a href="#ref-r4" role="doc-biblioref">4</a>,<a href="#ref-r4" role="doc-biblioref">4</a>,<a href="#ref-r4" role="doc-biblioref">4</a></sup></span>.</p>
+<p>One business example gives forecast revenue <span class="math inline">\(R(t)=30000t+1000t^2\)</span> and cost <span class="math inline">\(C(t)=200000+12000t\)</span>, where <span class="math inline">\(t=0\)</span> corresponds to 2023 and the forecast is valid from 2023 to 2031<span class="citation" data-cites="r4"><sup><a href="#ref-r4" role="doc-biblioref">4</a></sup></span>. That statement makes the domain <span class="math inline">\(0\le t\le 8\)</span>, not all real numbers.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="489" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 488;"><span id="cb8-489"><a href="#cb8-489" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb8-490"><a href="#cb8-490" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ts <span class="op">=</span> d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">0</span><span class="op">,</span> <span class="fl">8.001</span><span class="op">,</span> <span class="fl">0.05</span>)<span class="op">;</span></span>
+<span id="cb8-491"><a href="#cb8-491" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> ts<span class="op">.</span><span class="fu">flatMap</span>(t <span class="kw">=&gt;</span> [</span>
+<span id="cb8-492"><a href="#cb8-492" aria-hidden="true" tabindex="-1"></a>    {t<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">30000</span> <span class="op">*</span> t <span class="op">+</span> <span class="dv">1000</span> <span class="op">*</span> t <span class="op">*</span> t<span class="op">,</span> <span class="dt">series</span><span class="op">:</span> <span class="st">"Revenue R(t)"</span>}<span class="op">,</span></span>
+<span id="cb8-493"><a href="#cb8-493" aria-hidden="true" tabindex="-1"></a>    {t<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">200000</span> <span class="op">+</span> <span class="dv">12000</span> <span class="op">*</span> t<span class="op">,</span> <span class="dt">series</span><span class="op">:</span> <span class="st">"Cost C(t)"</span>}<span class="op">,</span></span>
+<span id="cb8-494"><a href="#cb8-494" aria-hidden="true" tabindex="-1"></a>    {t<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">30000</span> <span class="op">*</span> t <span class="op">+</span> <span class="dv">1000</span> <span class="op">*</span> t <span class="op">*</span> t <span class="op">-</span> (<span class="dv">200000</span> <span class="op">+</span> <span class="dv">12000</span> <span class="op">*</span> t)<span class="op">,</span> <span class="dt">series</span><span class="op">:</span> <span class="st">"Profit P(t)"</span>}</span>
+<span id="cb8-495"><a href="#cb8-495" aria-hidden="true" tabindex="-1"></a>  ])<span class="op">;</span></span>
+<span id="cb8-496"><a href="#cb8-496" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> be <span class="op">=</span> <span class="op">-</span><span class="dv">9</span> <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">sqrt</span>(<span class="dv">281</span>)<span class="op">;</span></span>
+<span id="cb8-497"><a href="#cb8-497" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> markers <span class="op">=</span> [</span>
+<span id="cb8-498"><a href="#cb8-498" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">t</span><span class="op">:</span> be<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="dv">30000</span> <span class="op">*</span> be <span class="op">+</span> <span class="dv">1000</span> <span class="op">*</span> be <span class="op">*</span> be}</span>
+<span id="cb8-499"><a href="#cb8-499" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">;</span></span>
+<span id="cb8-500"><a href="#cb8-500" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb8-501"><a href="#cb8-501" aria-hidden="true" tabindex="-1"></a>    <span class="dt">height</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span></span>
+<span id="cb8-502"><a href="#cb8-502" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">70</span><span class="op">,</span></span>
+<span id="cb8-503"><a href="#cb8-503" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">46</span><span class="op">,</span></span>
+<span id="cb8-504"><a href="#cb8-504" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaLabel</span><span class="op">:</span> <span class="st">"Graph of revenue, cost, and profit functions from year 2023 to 2031"</span><span class="op">,</span></span>
+<span id="cb8-505"><a href="#cb8-505" aria-hidden="true" tabindex="-1"></a>    <span class="dt">ariaDescription</span><span class="op">:</span> <span class="st">"Revenue is quadratic, cost is linear, and profit crosses zero inside the valid interval."</span><span class="op">,</span></span>
+<span id="cb8-506"><a href="#cb8-506" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">8</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"years after 2023 →"</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">34</span>}<span class="op">,</span></span>
+<span id="cb8-507"><a href="#cb8-507" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">-</span><span class="dv">220000</span><span class="op">,</span> <span class="dv">330000</span>]<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"UAH"</span>}<span class="op">,</span></span>
+<span id="cb8-508"><a href="#cb8-508" aria-hidden="true" tabindex="-1"></a>    <span class="dt">color</span><span class="op">:</span> {<span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb8-509"><a href="#cb8-509" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb8-510"><a href="#cb8-510" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleX</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.25</span>})<span class="op">,</span></span>
+<span id="cb8-511"><a href="#cb8-511" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> {<span class="dt">strokeOpacity</span><span class="op">:</span> <span class="fl">0.35</span>})<span class="op">,</span></span>
+<span id="cb8-512"><a href="#cb8-512" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"t"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">clip</span><span class="op">:</span> <span class="kw">true</span>})<span class="op">,</span></span>
+<span id="cb8-513"><a href="#cb8-513" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleX</span>([be]<span class="op">,</span> {<span class="dt">stroke</span><span class="op">:</span> <span class="st">"orange"</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"4 3"</span>})<span class="op">,</span></span>
+<span id="cb8-514"><a href="#cb8-514" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(markers<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"t"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"orange"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})</span>
+<span id="cb8-515"><a href="#cb8-515" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb8-516"><a href="#cb8-516" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb8-517"><a href="#cb8-517" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="fig-revenue-cost-profit" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-revenue-cost-profit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="ojs-cell-8" data-nodetype="expression">
+
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-revenue-cost-profit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Revenue, cost, and profit over the valid forecast interval
+</figcaption>
+</figure>
+</div>
+</div>
+<p>The graph in <a href="#fig-revenue-cost-profit" class="quarto-xref">Figure&nbsp;3</a> shows why domain matters. The forecast gives a clear break-even time inside <span class="math inline">\([0,8]\)</span>; outside that interval, the reading does not claim the model is valid.</p>
+<div id="exm-profit" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Revenue, cost, profit, and break-even)</strong></span> Using the model above, find the profit function and the break-even time.</p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Write profit as revenue minus cost.</strong> Profit is what remains after costs are subtracted from revenue.</p>
+<p><span class="math display">\[P(t)=R(t)-C(t)\]</span></p></li>
+<li><p><strong>Substitute the given formulas.</strong> Keep like powers of <span class="math inline">\(t\)</span> together.</p>
+<p><span class="math display">\[P(t)=30000t+1000t^2-(200000+12000t)\]</span></p></li>
+<li><p><strong>Simplify.</strong> Combine the linear terms.</p>
+<p><span class="math display">\[P(t)=1000t^2+18000t-200000\]</span></p></li>
+<li><p><strong>Set profit to zero.</strong> Break-even means revenue equals cost, or profit is zero.</p>
+<p><span class="math display">\[1000t^2+18000t-200000=0\]</span></p></li>
+<li><p><strong>Solve and keep the meaningful root.</strong> Divide by <span class="math inline">\(1000\)</span> and use the quadratic formula.</p>
+<p><span class="math display">\[t=-9+\sqrt{281}\approx 7.76\]</span></p></li>
+<li><p><strong>Check the domain.</strong> Since <span class="math inline">\(7.76\)</span> lies between <span class="math inline">\(0\)</span> and <span class="math inline">\(8\)</span>, the break-even point is within the valid forecast period.</p>
+<p><span class="math display">\[0\le 7.76\le 8\]</span></p></li>
+</ol>
+</div>
+</div>
+<div class="try-it" data-answer="8">
+<p>For the same forecast domain, what is the largest allowed value of <span class="math inline">\(t\)</span>?</p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Solution</em>. </span></p>
+<div class="steps">
+<ol type="1">
+<li><p><strong>Translate years into <span class="math inline">\(t\)</span>.</strong> The model says <span class="math inline">\(t=0\)</span> is 2023.</p>
+<p><span class="math display">\[2023 \longleftrightarrow t=0\]</span></p></li>
+<li><p><strong>Count to 2031.</strong> The final valid year is eight years after 2023.</p>
+<p><span class="math display">\[2031-2023=8\]</span></p></li>
+<li><p><strong>State the largest allowed input.</strong> The valid domain is a closed interval.</p>
+<p><span class="math display">\[0\le t\le 8\]</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="quiz">
+<div class="question">
+<p>Why is the forecast domain <span class="math inline">\(0\le t\le 8\)</span> instead of all real numbers?</p>
+<ul>
+<li>The graph of any quadratic must stop at <span class="math inline">\(8\)</span></li>
+<li><span class="correct">The story says the forecast is valid only from 2023 to 2031</span></li>
+<li>Cost functions cannot use negative numbers</li>
+</ul>
+<div class="explanation">
+<p>The formula could be evaluated for many real inputs, but the model is only claimed for the stated years. A real-world function includes that contextual domain.</p>
+</div>
+</div>
+<div class="question">
+<p>What equation gives a break-even time?</p>
+<ul>
+<li><span class="math inline">\(R(t)=0\)</span></li>
+<li><span class="math inline">\(C(t)=0\)</span></li>
+<li><span class="correct"><span class="math inline">\(R(t)=C(t)\)</span></span></li>
+</ul>
+<div class="explanation">
+<p>Break-even means revenue equals cost. Equivalently, profit <span class="math inline">\(P(t)=R(t)-C(t)\)</span> equals zero.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-putting-together" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="sec-putting-together"><span class="header-section-number">5</span> Putting it together</h2>
+<p>A function is not just a formula. The same idea can appear as a story, table, equation, or graph, and the useful representation depends on what you need to find.</p>
+<div id="tbl-function-checklist" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[25,35,40]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-function-checklist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Checklist for choosing the right representation
+</figcaption>
+<div aria-describedby="tbl-function-checklist-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 35%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>When you see…</th>
+<th>First ask…</th>
+<th>Fast checks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Any rule or table</td>
+<td>Does each allowed input have exactly one output?</td>
+<td>Repeated input with different outputs means not a function</td>
+</tr>
+<tr class="even">
+<td>A formula</td>
+<td>What inputs are forbidden by algebra?</td>
+<td>Denominator <span class="math inline">\(\ne 0\)</span>; even-root inside <span class="math inline">\(\ge 0\)</span>; logarithm inside <span class="math inline">\(&gt;0\)</span></td>
+</tr>
+<tr class="odd">
+<td>A graph</td>
+<td>What are the horizontal and vertical values reached?</td>
+<td>Horizontal span gives domain; vertical span gives range</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(f(x)=mx+b\)</span></td>
+<td>What are <span class="math inline">\(m\)</span> and <span class="math inline">\(b\)</span>?</td>
+<td><span class="math inline">\(m\)</span> is constant change; <span class="math inline">\(b\)</span> is the <span class="math inline">\(y\)</span>-intercept</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(f(x)=ax^2+bx+c\)</span></td>
+<td>Where is the vertex and which way does it open?</td>
+<td><span class="math inline">\(x_v=-b/(2a)\)</span>; sign of <span class="math inline">\(a\)</span> gives minimum or maximum</td>
+</tr>
+<tr class="even">
+<td>A story model</td>
+<td>What inputs make sense in the situation?</td>
+<td>Use the stated years, quantities, or counts as the domain</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Use the checklist when you meet a new function. The question is not only “can I plug in a number?” but also “does this input belong to the function I am actually modelling?”</p>
+</section>
+<section id="summary" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="summary">Summary</h2>
+<div class="summary callout callout-style-default callout-important callout-titled" title="Summary">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Summary
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Function rule</strong><br>
+Each allowed input has exactly one output.</li>
+<li><strong>Domain</strong><br>
+The domain is the set of inputs allowed by algebra and by the real-world context.</li>
+<li><strong>Range</strong><br>
+The range is the set of outputs the function actually produces.</li>
+<li><strong>Graph</strong><br>
+The graph of <span class="math inline">\(f\)</span> is the set of points <span class="math inline">\((x,f(x))\)</span>, so it shows domain horizontally and range vertically.</li>
+<li><strong>Linear function</strong><br>
+In <span class="math inline">\(f(x)=mx+b\)</span>, the slope <span class="math inline">\(m\)</span> is constant change and <span class="math inline">\(b\)</span> is the output at <span class="math inline">\(x=0\)</span>.</li>
+<li><strong>Quadratic function</strong><br>
+In <span class="math inline">\(f(x)=ax^2+bx+c\)</span>, the sign of <span class="math inline">\(a\)</span> controls opening direction and the vertex gives the minimum or maximum.</li>
+<li><strong>Model</strong><br>
+A formula used in a story is valid only on the domain the story supports.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="test-yourself" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="test-yourself">Test yourself</h2>
+<div class="quiz">
+<div class="question">
+<p>A table has two rows with the same input <span class="math inline">\(4\)</span>, but outputs <span class="math inline">\(9\)</span> and <span class="math inline">\(11\)</span>. What should you conclude?</p>
+<ul>
+<li>It is a linear function</li>
+<li><span class="correct">It is not a function</span></li>
+<li>Its range is empty</li>
+<li>Its domain is all real numbers</li>
+</ul>
+<div class="explanation">
+<p>One input cannot have two outputs in a function. The domain and range may still contain values, but the table does not define a function.</p>
+</div>
+</div>
+<div class="question">
+<p>What is the slope of the line through <span class="math inline">\((1,2)\)</span> and <span class="math inline">\((4,8)\)</span>?</p>
+<ul>
+<li><span class="math inline">\(\frac12\)</span></li>
+<li><span class="correct"><span class="math inline">\(2\)</span></span></li>
+<li><span class="math inline">\(3\)</span></li>
+<li><span class="math inline">\(6\)</span></li>
+</ul>
+<div class="explanation">
+<p>The output changes by <span class="math inline">\(8-2=6\)</span> while the input changes by <span class="math inline">\(4-1=3\)</span>, so the slope is <span class="math inline">\(6/3=2\)</span>.</p>
+</div>
+</div>
+<div class="question">
+<p>For <span class="math inline">\(f(x)=x^2-6x+5\)</span>, what is the <span class="math inline">\(x\)</span>-coordinate of the vertex?</p>
+<ul>
+<li><span class="math inline">\(-3\)</span></li>
+<li><span class="correct"><span class="math inline">\(3\)</span></span></li>
+<li><span class="math inline">\(5\)</span></li>
+<li><span class="math inline">\(6\)</span></li>
+</ul>
+<div class="explanation">
+<p>Here <span class="math inline">\(a=1\)</span> and <span class="math inline">\(b=-6\)</span>, so <span class="math inline">\(x_v=-b/(2a)=6/2=3\)</span>.</p>
+</div>
+</div>
+<div class="question">
+<p>In a revenue-cost model, what does profit equal?</p>
+<ul>
+<li>Cost minus revenue</li>
+<li>Revenue plus cost</li>
+<li><span class="correct">Revenue minus cost</span></li>
+<li>Revenue divided by cost</li>
+</ul>
+<div class="explanation">
+<p>Profit measures what remains after costs are paid, so it is revenue minus cost. Break-even occurs when this difference is zero.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="key-terms" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="key-terms">Key terms</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 60%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Function</td>
+<td>A rule assigning each allowed input exactly one output</td>
+</tr>
+<tr class="even">
+<td>Domain</td>
+<td>The set of allowed input values</td>
+</tr>
+<tr class="odd">
+<td>Range</td>
+<td>The set of output values the function actually attains</td>
+</tr>
+<tr class="even">
+<td>Graph</td>
+<td>The set of coordinate points <span class="math inline">\((x,f(x))\)</span> for inputs in the domain</td>
+</tr>
+<tr class="odd">
+<td>Linear function</td>
+<td>A function of the form <span class="math inline">\(f(x)=mx+b\)</span> with constant rate of change</td>
+</tr>
+<tr class="even">
+<td>Slope</td>
+<td>The output change divided by input change for a line</td>
+</tr>
+<tr class="odd">
+<td>Intercept</td>
+<td>A point where the graph crosses an axis; <span class="math inline">\(b=f(0)\)</span> is the <span class="math inline">\(y\)</span>-intercept in <span class="math inline">\(mx+b\)</span></td>
+</tr>
+<tr class="even">
+<td>Quadratic function</td>
+<td>A function of the form <span class="math inline">\(f(x)=ax^2+bx+c\)</span> with <span class="math inline">\(a\ne 0\)</span></td>
+</tr>
+<tr class="odd">
+<td>Vertex</td>
+<td>The turning point of a parabola; it gives a minimum if <span class="math inline">\(a&gt;0\)</span> and a maximum if <span class="math inline">\(a&lt;0\)</span></td>
+</tr>
+<tr class="even">
+<td>Zero</td>
+<td>An input value where <span class="math inline">\(f(x)=0\)</span></td>
+</tr>
+<tr class="odd">
+<td>Break-even point</td>
+<td>An input where revenue equals cost, so profit is zero</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="bibliography" class="level1 unnumbered">
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Sources</h2><div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-r1" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Preparation materials 1</div>
+</div>
+<div id="ref-r2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Practice session 1. Mastering of understanding main function concepts.</div>
+</div>
+<div id="ref-r3" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Preparation materials 2</div>
+</div>
+<div id="ref-r4" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Practice session 2. Mastering the use of linear and quadratic functions.</div>
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<footer class="kse-footer">
+<div class="kse-footer-inner">
+<svg class="kse-logo" role="img" aria-label="Kyiv School of Economics" width="229" height="78" viewbox="41 41 229 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M120.812 75.7037C120.812 81.5739 125.594 86.3578 131.462 86.3578H176.456V105.386H134.722V99.0798H120.809V118.108H179.824C182.649 118.108 185.259 117.021 187.323 114.953C189.28 112.996 190.366 110.277 190.366 107.451V84.4001C190.366 78.5299 185.584 73.746 179.824 73.746H134.719V54.7181H176.453V61.024H190.366V41.9961H131.459C125.591 41.9961 120.809 46.78 120.809 52.6502V75.701L120.812 75.7037Z" fill="#05006B"></path>
+<path d="M41.981 118.108H55.8913V86.3578H71.651L96.3213 118.108H111.538V105.386H103.388L83.7173 80.0519L103.388 54.7181H111.538V41.9961H96.3213L71.651 73.746H55.8913V41.9961H41.981V118.105V118.108Z" fill="#05006B"></path>
+<path d="M199.645 65.2647C199.645 72.1137 203.013 77.2257 206.602 80.0519C203.016 82.7705 199.645 87.99 199.645 94.8391V118.108H269.202V99.0798H255.289V105.386H213.555V94.2959C213.555 89.9477 217.034 86.3578 221.38 86.3578H241.379V73.746H221.38C217.034 73.746 213.555 70.2663 213.555 65.9181V54.7181H255.289V61.024H269.202V41.9961H199.645V65.2647Z" fill="#05006B"></path>
+</svg>
+<p class="kse-footer-made">Generated with <span class="kse-heart" role="img" aria-label="love">♥</span> by <strong>KSE Note Agent</strong></p>
+<p class="kse-footer-sign-off">May every input lead you to exactly one good output.</p>
+</div>
+</footer>
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBwaWNrID0ge1xuICBjb25zdCB0ID0gZDMucmFuZ2UoLTIsIDIuMDAxLCAwLjA1KTtcbiAgY29uc3QgZ3JhcGhzID0gW1xuICAgIHtrZXk6IFwiQVwiLCBwb2ludHM6IHQubWFwKHggPT4gKHt4LCB5OiB4ICogeH0pKSwgYWx0OiBcIkdyYXBoIEE6IHRoZSBwYXJhYm9sYSB5ID0geMKyXCJ9LFxuICAgIHtrZXk6IFwiQlwiLCBwb2ludHM6IHQubWFwKHkgPT4gKHt4OiB5ICogeSwgeX0pKSwgYWx0OiBcIkdyYXBoIEI6IHRoZSBzaWRld2F5cyBwYXJhYm9sYSB4ID0gecKyXCJ9XG4gIF07XG4gIGNvbnN0IGNhcmQgPSBodG1sYDxkaXYgY2xhc3M9XCJncmFwaC1jaG9pY2VcIiByb2xlPVwicmFkaW9ncm91cFwiIGFyaWEtbGFiZWw9XCJXaGljaCBncmFwaCBpcyB5ID0gZih4KT9cIj48L2Rpdj5gO1xuICBjYXJkLnZhbHVlID0gbnVsbDtcbiAgY29uc3QgYnV0dG9ucyA9IGdyYXBocy5tYXAoZyA9PiB7XG4gICAgY29uc3QgcGxvdCA9IFBsb3QucGxvdCh7XG4gICAgICB3aWR0aDogMzQwLCBoZWlnaHQ6IDIyMCwgbWFyZ2luTGVmdDogMzYsIG1hcmdpbkJvdHRvbTogMzYsIGFyaWFMYWJlbDogZy5hbHQsXG4gICAgICB4OiB7ZG9tYWluOiBbLTMsIDRdLCBsYWJlbDogXCJpbnB1dCB4IOKGklwiLCBsYWJlbE9mZnNldDogMzB9LCB5OiB7ZG9tYWluOiBbLTMsIDRdLCBsYWJlbDogXCJ5XCJ9LFxuICAgICAgbWFya3M6IFtcbiAgICAgICAgUGxvdC5ydWxlWChbMF0sIHtzdHJva2VPcGFjaXR5OiAwLjN9KSwgUGxvdC5ydWxlWShbMF0sIHtzdHJva2VPcGFjaXR5OiAwLjN9KSxcbiAgICAgICAgUGxvdC5saW5lKGcucG9pbnRzLCB7eDogXCJ4XCIsIHk6IFwieVwiLCBzdHJva2U6IFwic3RlZWxibHVlXCIsIHN0cm9rZVdpZHRoOiAyfSlcbiAgICAgIF1cbiAgICB9KTtcbiAgICBjb25zdCBidXR0b24gPSBodG1sYDxidXR0b24gdHlwZT1cImJ1dHRvblwiIGNsYXNzPVwiZ3JhcGgtY2hvaWNlLW9wdGlvblwiIHJvbGU9XCJyYWRpb1wiIGFyaWEtY2hlY2tlZD1cImZhbHNlXCIgYXJpYS1sYWJlbD0ke2cuYWx0fT4ke3Bsb3R9PHNwYW4gY2xhc3M9XCJncmFwaC1jaG9pY2UtY2FwdGlvblwiPiR7Zy5rZXl9PC9zcGFuPjwvYnV0dG9uPmA7XG4gICAgYnV0dG9uLm9uY2xpY2sgPSAoKSA9PiB7XG4gICAgICBjYXJkLnZhbHVlID0gZy5rZXk7XG4gICAgICBmb3IgKGNvbnN0IGIgb2YgYnV0dG9ucykgYi5zZXRBdHRyaWJ1dGUoXCJhcmlhLWNoZWNrZWRcIiwgU3RyaW5nKGIgPT09IGJ1dHRvbikpO1xuICAgICAgY2FyZC5kaXNwYXRjaEV2ZW50KG5ldyBFdmVudChcImlucHV0XCIsIHtidWJibGVzOiB0cnVlfSkpO1xuICAgIH07XG4gICAgcmV0dXJuIGJ1dHRvbjtcbiAgfSk7XG4gIGNhcmQuYXBwZW5kKC4uLmJ1dHRvbnMpO1xuICByZXR1cm4gY2FyZDtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InBpY2sgPT09IG51bGxcbiAgPyBodG1sYDxwIGNsYXNzPVwib2pzLWNhcHRpb25cIj5DbGljayBncmFwaCBBIG9yIGdyYXBoIEIuPC9wPmBcbiAgOiBodG1sYDxwIGNsYXNzPVwib2pzLWNhcHRpb25cIj4ke3BpY2sgPT09IFwiQVwiID8gXCJSaWdodC5cIiA6IFwiTm90IHF1aXRlLlwifSBBdCB4ID0gMSwgZ3JhcGggQSBnaXZlcyBvbmUgb3V0cHV0LCB5ID0gMS4gR3JhcGggQiBnaXZlcyB0d28gb3V0cHV0cywgeSA9IDEgYW5kIHkgPSDiiJIxLjwvcD5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ7XG4gIGNvbnN0IHhzID0gZDMucmFuZ2UoLTUsIDUuMDEsIDAuMDUpO1xuICBjb25zdCB2aWV3cyA9IHtcbiAgICBzbG9wZToge3ZhbHVlczogWy0xLjUsIC0wLjUsIDAuNSwgMS41XSwgZjogKHYsIHgpID0+IHYgKiB4ICsgMSwgbmFtZTogdiA9PiBgbSA9ICR7dn1gfSxcbiAgICBpbnRlcmNlcHQ6IHt2YWx1ZXM6IFstMiwgMCwgMSwgM10sIGY6ICh2LCB4KSA9PiAwLjggKiB4ICsgdiwgbmFtZTogdiA9PiBgYiA9ICR7dn1gfSxcbiAgICBxdWFkcmF0aWM6IHt2YWx1ZXM6IFstMSwgMC41LCAxLCAyXSwgZjogKHYsIHgpID0+IHYgKiB4ICogeCAtIDEsIG5hbWU6IHYgPT4gYGEgPSAke3Z9YH1cbiAgfTtcbiAgY29uc3QgdmlldyA9IHZpZXdzW2ZhbWlseU1vZGVdO1xuICBjb25zdCBjdXJ2ZXMgPSB2aWV3LnZhbHVlcy5mbGF0TWFwKHYgPT4geHMubWFwKHggPT4gKHt4LCB5OiB2aWV3LmYodiwgeCksIGN1cnZlOiB2aWV3Lm5hbWUodil9KSkpO1xuICByZXR1cm4gUGxvdC5wbG90KHtcbiAgICBoZWlnaHQ6IDQxMCxcbiAgICBtYXJnaW5MZWZ0OiA0OCxcbiAgICBtYXJnaW5Cb3R0b206IDQyLFxuICAgIGFyaWFMYWJlbDogXCJHcmFwaCBvZiBsaW5lcyBhbmQgcGFyYWJvbGFzIGFzIHBhcmFtZXRlcnMgY2hhbmdlXCIsXG4gICAgYXJpYURlc2NyaXB0aW9uOiBmYW1pbHlDYXB0aW9uLFxuICAgIHg6IHtkb21haW46IFstNSwgNV0sIGxhYmVsOiBcImlucHV0IHgg4oaSXCIsIGxhYmVsT2Zmc2V0OiAzMn0sXG4gICAgeToge2RvbWFpbjogWy02LCA4XSwgbGFiZWw6IFwib3V0cHV0IHlcIn0sXG4gICAgY29sb3I6IHtsZWdlbmQ6IHRydWV9LFxuICAgIG1hcmtzOiBbXG4gICAgICBQbG90LnJ1bGVYKFswXSwge3N0cm9rZU9wYWNpdHk6IDAuMzV9KSxcbiAgICAgIFBsb3QucnVsZVkoWzBdLCB7c3Ryb2tlT3BhY2l0eTogMC4zNX0pLFxuICAgICAgUGxvdC5saW5lKGN1cnZlcywge3g6IFwieFwiLCB5OiBcInlcIiwgejogXCJjdXJ2ZVwiLCBzdHJva2U6IFwiY3VydmVcIiwgc3Ryb2tlV2lkdGg6IDIsIGNsaXA6IHRydWV9KVxuICAgIF1cbiAgfSk7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ2aWV3b2YgZmFtaWx5TW9kZSA9IElucHV0cy5yYWRpbyhcbiAgbmV3IE1hcChbW1wiTGluZTogc2xvcGUgbVwiLCBcInNsb3BlXCJdLCBbXCJMaW5lOiBpbnRlcmNlcHQgYlwiLCBcImludGVyY2VwdFwiXSwgW1wiUXVhZHJhdGljOiBjb2VmZmljaWVudCBhXCIsIFwicXVhZHJhdGljXCJdXSksXG4gIHt2YWx1ZTogXCJzbG9wZVwiLCBsYWJlbDogXCJTaG93XCJ9XG4pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJmYW1pbHlDYXB0aW9uID0gKHtcbiAgc2xvcGU6IFwiU2xvcGUgbTogYmlnZ2VyIHBvc2l0aXZlIG0gcmlzZXMgZmFzdGVyOyBuZWdhdGl2ZSBtIGZhbGxzIGFzIHggaW5jcmVhc2VzLlwiLFxuICBpbnRlcmNlcHQ6IFwiSW50ZXJjZXB0IGI6IGNoYW5naW5nIGIgc2hpZnRzIGEgbGluZSB1cCBvciBkb3duIHdpdGhvdXQgY2hhbmdpbmcgaXRzIHNsb3BlLlwiLFxuICBxdWFkcmF0aWM6IFwiQ29lZmZpY2llbnQgYTogbGFyZ2VyIHxhfCBtYWtlcyB0aGUgcGFyYWJvbGEgbmFycm93ZXI7IG5lZ2F0aXZlIGEgb3BlbnMgZG93bndhcmQuXCJcbn0pW2ZhbWlseU1vZGVdXG5odG1sYDxwIGNsYXNzPVwib2pzLWNhcHRpb25cIj4ke2ZhbWlseUNhcHRpb259PC9wPmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IntcbiAgY29uc3QgYSA9IHFQYXJhbXMuYSwgYiA9IHFQYXJhbXMuYiwgYyA9IHFQYXJhbXMuYztcbiAgY29uc3QgeHMgPSBkMy5yYW5nZSgtNiwgNi4wMSwgMC4wNCk7XG4gIGNvbnN0IHBvaW50cyA9IHhzLm1hcCh4ID0+ICh7eCwgeTogYSAqIHggKiB4ICsgYiAqIHggKyBjfSkpO1xuICBjb25zdCB4diA9IC1iIC8gKDIgKiBhKTtcbiAgY29uc3QgeXYgPSBhICogeHYgKiB4diArIGIgKiB4diArIGM7XG4gIGNvbnN0IHZlcnRleCA9IFt7eDogeHYsIHk6IHl2fV07XG4gIHJldHVybiBQbG90LnBsb3Qoe1xuICAgIGhlaWdodDogNDIwLFxuICAgIG1hcmdpbkxlZnQ6IDU0LFxuICAgIG1hcmdpbkJvdHRvbTogNDIsXG4gICAgYXJpYUxhYmVsOiBcIkdyYXBoIG9mIGEgcXVhZHJhdGljIGZ1bmN0aW9uIHdpdGggaXRzIHZlcnRleFwiLFxuICAgIGFyaWFEZXNjcmlwdGlvbjogYGEgPSAke2F9LCBiID0gJHtifSwgYyA9ICR7Y31gLFxuICAgIHg6IHtkb21haW46IFstNiwgNl0sIGxhYmVsOiBcImlucHV0IHgg4oaSXCIsIGxhYmVsT2Zmc2V0OiAzMn0sXG4gICAgeToge2RvbWFpbjogWy0xMiwgMTZdLCBsYWJlbDogXCJvdXRwdXQgeVwifSxcbiAgICBtYXJrczogW1xuICAgICAgUGxvdC5ydWxlWChbMF0sIHtzdHJva2VPcGFjaXR5OiAwLjM1fSksXG4gICAgICBQbG90LnJ1bGVZKFswXSwge3N0cm9rZU9wYWNpdHk6IDAuMzV9KSxcbiAgICAgIFBsb3QubGluZShwb2ludHMsIHt4OiBcInhcIiwgeTogXCJ5XCIsIHN0cm9rZTogXCJzdGVlbGJsdWVcIiwgc3Ryb2tlV2lkdGg6IDIsIGNsaXA6IHRydWV9KSxcbiAgICAgIFBsb3QuZG90KHZlcnRleCwge3g6IFwieFwiLCB5OiBcInlcIiwgZmlsbDogXCJvcmFuZ2VcIiwgcjogNX0pXG4gICAgXVxuICB9KTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InZpZXdvZiBxUGFyYW1zID0gSW5wdXRzLmZvcm0oe1xuICBhOiBJbnB1dHMuc2VsZWN0KFstMywgLTIsIC0xLCAtMC41LCAwLjUsIDEsIDIsIDNdLCB7dmFsdWU6IDEsIGxhYmVsOiBcImEsIGNvZWZmaWNpZW50IG9mIHjCslwifSksXG4gIGI6IElucHV0cy5yYW5nZShbLTYsIDZdLCB7dmFsdWU6IC0yLCBzdGVwOiAwLjUsIGxhYmVsOiBcImIsIGNvZWZmaWNpZW50IG9mIHhcIn0pLFxuICBjOiBJbnB1dHMucmFuZ2UoWy04LCA4XSwge3ZhbHVlOiAtNiwgc3RlcDogMC41LCBsYWJlbDogXCJjLCBpbnRlcmNlcHRcIn0pXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC04IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCB0cyA9IGQzLnJhbmdlKDAsIDguMDAxLCAwLjA1KTtcbiAgY29uc3Qgcm93cyA9IHRzLmZsYXRNYXAodCA9PiBbXG4gICAge3QsIHk6IDMwMDAwICogdCArIDEwMDAgKiB0ICogdCwgc2VyaWVzOiBcIlJldmVudWUgUih0KVwifSxcbiAgICB7dCwgeTogMjAwMDAwICsgMTIwMDAgKiB0LCBzZXJpZXM6IFwiQ29zdCBDKHQpXCJ9LFxuICAgIHt0LCB5OiAzMDAwMCAqIHQgKyAxMDAwICogdCAqIHQgLSAoMjAwMDAwICsgMTIwMDAgKiB0KSwgc2VyaWVzOiBcIlByb2ZpdCBQKHQpXCJ9XG4gIF0pO1xuICBjb25zdCBiZSA9IC05ICsgTWF0aC5zcXJ0KDI4MSk7XG4gIGNvbnN0IG1hcmtlcnMgPSBbXG4gICAge3Q6IGJlLCB5OiAzMDAwMCAqIGJlICsgMTAwMCAqIGJlICogYmV9XG4gIF07XG4gIHJldHVybiBQbG90LnBsb3Qoe1xuICAgIGhlaWdodDogNDIwLFxuICAgIG1hcmdpbkxlZnQ6IDcwLFxuICAgIG1hcmdpbkJvdHRvbTogNDYsXG4gICAgYXJpYUxhYmVsOiBcIkdyYXBoIG9mIHJldmVudWUsIGNvc3QsIGFuZCBwcm9maXQgZnVuY3Rpb25zIGZyb20geWVhciAyMDIzIHRvIDIwMzFcIixcbiAgICBhcmlhRGVzY3JpcHRpb246IFwiUmV2ZW51ZSBpcyBxdWFkcmF0aWMsIGNvc3QgaXMgbGluZWFyLCBhbmQgcHJvZml0IGNyb3NzZXMgemVybyBpbnNpZGUgdGhlIHZhbGlkIGludGVydmFsLlwiLFxuICAgIHg6IHtkb21haW46IFswLCA4XSwgbGFiZWw6IFwieWVhcnMgYWZ0ZXIgMjAyMyDihpJcIiwgbGFiZWxPZmZzZXQ6IDM0fSxcbiAgICB5OiB7ZG9tYWluOiBbLTIyMDAwMCwgMzMwMDAwXSwgbGFiZWw6IFwiVUFIXCJ9LFxuICAgIGNvbG9yOiB7bGVnZW5kOiB0cnVlfSxcbiAgICBtYXJrczogW1xuICAgICAgUGxvdC5ydWxlWChbMF0sIHtzdHJva2VPcGFjaXR5OiAwLjI1fSksXG4gICAgICBQbG90LnJ1bGVZKFswXSwge3N0cm9rZU9wYWNpdHk6IDAuMzV9KSxcbiAgICAgIFBsb3QubGluZShyb3dzLCB7eDogXCJ0XCIsIHk6IFwieVwiLCB6OiBcInNlcmllc1wiLCBzdHJva2U6IFwic2VyaWVzXCIsIHN0cm9rZVdpZHRoOiAyLCBjbGlwOiB0cnVlfSksXG4gICAgICBQbG90LnJ1bGVYKFtiZV0sIHtzdHJva2U6IFwib3JhbmdlXCIsIHN0cm9rZURhc2hhcnJheTogXCI0IDNcIn0pLFxuICAgICAgUGxvdC5kb3QobWFya2Vycywge3g6IFwidFwiLCB5OiBcInlcIiwgZmlsbDogXCJvcmFuZ2VcIiwgcjogNX0pXG4gICAgXVxuICB9KTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncGljaycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdmYW1pbHlNb2RlJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3FQYXJhbXMnKSJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../..";
+window._ojs.paths.runtimeToRoot = "../../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="feedback.js"></script>
+</body></html>
